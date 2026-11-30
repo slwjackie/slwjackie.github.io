@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Ji In Kim studies combustion physics through experiments and modeling at Seoul National University. Research, numerical methods, and engineering projects.">
+  <meta property="og:title" content="Ji In Kim | Research portfolio">
+  <meta property="og:description" content="Combustion experiments and computational fluid dynamics at Seoul National University.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://slwjackie.github.io/">
+  <meta property="og:image" content="https://slwjackie.github.io/assets/portrait.webp">
+  <link rel="canonical" href="https://slwjackie.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=a5ccfdf131">
+  <script src="script.js?v=21a9abf66b" defer></script>
+  <title>Ji In Kim | Research portfolio</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Ji In Kim, home"><img width="30" height="30" src="favicon.svg" alt=""><span>Ji In Kim</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a><a href="#projects">Projects</a><a href="#lab-life">Lab life</a>
+        <a class="github-nav" href="https://github.com/slwjackie"><svg width="17" height="17" aria-hidden="true"><use href="#github-icon"></use></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="about" aria-labelledby="name">
+      <div class="intro">
+        <p class="affiliation"><span aria-hidden="true"></span>Seoul National University</p>
+        <h1 id="name">Ji In Kim<span>.</span></h1>
+        <p class="disciplines">Combustion experiments<br><i>&amp; modeling.</i></p>
+        <p class="bio">I study the physics of combustion, especially what happens between ignition and steady burning. Drawing on my training in aerospace engineering and computer science, I want to build models of the physics I observe, calibrate them against experimental measurements, and refine them when their predictions and the data disagree.</p>
+        <div class="hero-actions">
+          <a class="button" href="#research">Explore my research</a>
+          <a class="mail-link" href="mailto:slwjackie@snu.ac.kr"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email me</a>
+        </div>
+      </div>
+      <figure class="profile-print">
+        <div class="photo-crop"><img fetchpriority="high" src="assets/portrait.webp" alt="Ji In Kim working at a desk beside a sunlit window." width="1280" height="1707"></div>
+        <figcaption><span class="city"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8c0 4-6 9-6 9S4 12 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="1.9"/></svg>Seoul, South Korea</span></figcaption>
+      </figure>
+    </section>
+    <section class="research band" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="research-title">Research</h2><span class="section-note">2026 – present</span></div>
+        <p class="lead">My interests are ignition and transient combustion in propulsion systems, modeling reacting flows, and numerical methods for fluid dynamics.</p>
+        <div class="research-grid">
+          <article id="ecsp" class="study">
+            <div class="study-intro">
+              <img class="plate ecsp-illustration" src="assets/ecsp-ignition-illustration.webp" width="1200" height="570" loading="lazy" alt="Illustration based on the ECSP ignition image, with a narrow orange flame and sparks rising from the sample.">
+              <p class="eyebrow">Research internship</p>
+              <h3>Ignition and transient combustion of electrically controlled solid propellants</h3>
+              <p class="where">Extreme Energy Lab (XEL) · Seoul National University · Seoul, South Korea</p>
+              <p class="study-dates">March 2026 – present</p>
+            </div>
+            <div class="study-body">
+                <p>Under the guidance of Professor Jai-Ick (Jack) Yoh, I modified the electrode mount to make contact between the electrodes and the propellant more consistent from trial to trial. To identify conditions for steady burning, I ran dozens of combustion trials, varying the propellant formulation, electrode width and spacing, and how firmly the electrodes pressed against the sample.</p>
+                <p>I independently proposed testing an electrolyte coating on the propellant surface. The idea was that current might flow preferentially through the coating, which could in turn promote electrochemical decomposition at the propellant surface. The coated samples had shorter ignition delay times than the uncoated samples, and the interval from ignition to stable combustion was about one-quarter as long. These results led me to propose a propellant surface layer containing metal particles as an alternative to the electrolyte coating.</p>
+                <p>I also implemented conservation equations for energy, species, and charge in a GPU-accelerated pre-ignition solver. Using OpenCV, I extracted an electrode mask from 148 reference electrodes, then mapped the planar geometries onto the simulation grid with Shapely and NumPy. I used parameter sweeps to study how the width and spacing of alternating anode and cathode strips affected the model’s predictions and to select geometries for follow-up experiments.</p>
+              <a class="repo" href="https://github.com/slwjackie/combustion-onset-modeling" aria-label="View the combustion onset modeling repository"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+            </div>
+          </article>
+          <article id="multigrid" class="study">
+            <div class="study-intro">
+              <img class="plate" src="assets/multigrid.webp" loading="lazy" width="1200" height="570" alt="Illustration of three overlapping grids with different mesh sizes.">
+              <p class="eyebrow">Aerospace engineering thesis</p>
+              <h3>Accelerating multigrid convergence with CNN-based prolongation</h3>
+              <p class="where">Aerodynamic Simulation &amp; Design Lab (ASDL) · Seoul National University · Seoul, South Korea</p>
+              <p class="study-dates">March 2026 – present</p>
+            </div>
+            <div class="study-body">
+                <p>I developed a multigrid solver for two-dimensional elliptic diffusion problems on structured finite-element grids to study convergence in computational fluid dynamics (CFD). I trained convolutional neural networks (CNNs) to learn prolongation, the interpolation that carries corrections from a coarse grid to a finer one. The training targets combined bootstrap algebraic multigrid error fitting and energy minimization in different proportions. I then fine-tuned the networks to reduce residuals over successive multigrid cycles.</p>
+                <p>Using validation results from <strong>four grid sizes, from 15 × 15 to 127 × 127</strong>, I selected a model for each finest-grid resolution and tested generalization on a <strong>255 × 255</strong> grid. I benchmarked learned prolongation against bilinear interpolation on <strong>1,270 held-out diffusion problems</strong>. Varying the diffusion tensor produced cases with rotated anisotropy and abrupt changes in diffusivity across region boundaries.</p>
+                <p>Learned prolongation reduced mean validation solve time by <strong>32.4–36.2%</strong>. The solver ran <strong>1.47–1.57×</strong> as fast as the bilinear baseline on the final test set and <strong>1.37–1.54×</strong> as fast on out-of-distribution tests.</p>
+              <a class="repo" href="https://github.com/slwjackie/Neural-Multigrid" aria-label="View the neural multigrid repository"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+            </div>
+          </article>
+          <article id="shallow-water" class="study">
+            <div class="study-intro">
+              <img class="plate" src="assets/shallow-water.webp" loading="lazy" width="1200" height="570" alt="Illustration of the changing water depth in a channel.">
+              <p class="eyebrow">Computer science and engineering thesis</p>
+              <h3>Comparing and coupling fixed-step Godunov and neural solvers for the one-dimensional shallow water equations</h3>
+              <p class="where">Computer Science and Engineering · Seoul National University · Seoul, South Korea</p>
+              <p class="study-dates">August 2026 – present</p>
+            </div>
+            <div class="study-body">
+                <p>I developed a conservative hybrid solver for a one-dimensional dam break. Before the gate opened, the water was <strong>4 m deep on the left and 1 m on the right</strong>. After it opened, a neural surrogate resolved the left-going rarefaction on the initially deep side, while a Godunov solver captured the right-going shock on the shallow side.</p>
+                <p>I benchmarked the hybrid against analytical dam-break solutions in <strong>128 held-out cases</strong>. It ran <strong>1.44×</strong> as fast as full-grid Godunov and reduced the mean absolute error in water depth by <strong>4.80%</strong> and in discharge by <strong>3.75%</strong>.</p>
+              <a class="repo" href="https://github.com/slwjackie/hybrid-shallow-water-solver" aria-label="View the hybrid shallow-water solver repository"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="aerospace" aria-pressed="false">Aerospace</button><button type="button" data-filter="computing" aria-pressed="false">Computing</button></div>
+      </div>
+      <p class="sr-only" id="project-status" aria-live="polite"></p>
+      <div class="project-list">
+        <article class="entry" data-area="aerospace">
+          <div class="entry-main"><p class="overline">Spring 2026 · Individual coursework project</p><h3>CFD design and analysis of a supersonic inlet</h3></div>
+          <div class="entry-copy">
+              <p>I designed a <strong>Mach 2.5</strong> inlet with three compression ramps, using oblique-shock theory to direct three shocks to the cowl lip. I ran two-dimensional inviscid simulations in EDISON CFD across six grid resolutions and selected the mesh that clearly resolved all three incident shocks and the reflected shock.</p>
+              <p>After I modified the ramp and cowl geometry, predicted total pressure recovery rose from <strong>91.4% to 99.74%</strong>. The outlet-to-inlet static pressure ratio fell from <strong>7.64 to 2.13</strong>, still above the design requirement of <strong>2.0</strong>. The project earned a perfect score.</p>
+          </div>
+        </article>
+        <article class="entry" data-area="aerospace">
+          <div class="entry-main"><p class="overline">Spring 2026 · Team of six</p><h3>Design and three-point bending tests of 3D-printed lattice beams</h3></div>
+          <div class="entry-copy">
+              <p>My PLA beam specimen, which was selected as our team's final specimen, featured a graded triangular lattice designed based on the bending moment distribution under three-point loading. The ribs were placed closer together near midspan, where the bending moment is greatest. After the first three-point bending test revealed deformation at the joints, I proposed moving the end ribs and adding fillets.</p>
+              <p>The revised beam sustained a peak load of <strong>1,004 N</strong>, the highest among the specimens our team tested.</p>
+          </div>
+        </article>
+        <article class="entry" data-area="computing">
+          <div class="entry-main"><p class="overline">Spring 2025 · Team of four</p><h3>Grid reasoning on ARC-AGI with Qwen3-4B</h3></div>
+          <div class="entry-copy">
+              <p>I built a data augmentation pipeline that generated <strong>45,000 training examples from 300 ARC puzzles</strong> for two-stage low-rank adaptation (LoRA). The first stage used color permutations. The second added rotations and reflections. For test-time training, I designed a strategy that preserved the pretrained adapter while adapting a second adapter to each new puzzle.</p>
+              <p>For internal validation, a separate set of unseen ARC-style puzzles was curated and used to compare accuracy across model checkpoints. At the same checkpoint, cumulative test-time training raised accuracy on this set from <strong>16% to 48%</strong>.</p>
+              <a class="repo" href="https://github.com/slwjackie/arc-agi-lora" aria-label="View ARC-AGI project code"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="entry" data-area="computing">
+          <div class="entry-main"><p class="overline">Fall 2024 · Team of five</p><h3>Save the Hamster · A 3D physics puzzle in Unity</h3></div>
+          <div class="entry-copy">
+              <p>My work focused primarily on gameplay physics and cannon controls in Unity and C#. Using terrain surface normals, I aligned the cannon with slopes, and I computed each shot's trajectory preview from its launch impulse, the ball's mass, and gravity.</p>
+              <p>To control how each of the five ball types bounced, slid, and spun, I tuned restitution, static and kinetic friction, and angular drag. For collision response, I used the points of ground contact to bring a ball gradually to rest.</p>
+              <a class="repo" href="https://github.com/slwjackie/team-project-for-2024-fall-swpp-team-07" aria-label="View Save the Hamster project code"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="entry" data-area="computing">
+          <div class="entry-main"><p class="overline">May 2024 · Team of four</p><h3>Retrieval-augmented chatbots with Upstage Solar</h3></div>
+          <div class="entry-copy">
+              <p>At the Upstage × Seoul National University AI workshop, I built a chatbot with a Gradio interface for searching Korean and U.S. workplace safety cases. I used the DeepL API to translate the U.S. case materials into Korean.</p>
+              <p>I also developed <i>Chat with Confucius</i>, which used LangChain and Chroma to retrieve passages from a Korean translation of the <i>Analects</i> and use those passages to answer questions.</p>
+              <a class="repo" href="https://github.com/slwjackie/LLM_Project" aria-label="View the Upstage Solar project code"><svg width="16" height="16" aria-hidden="true"><use href="#code-icon"/></svg>View code</a>
+          </div>
+        </article>
+        <article class="entry" data-area="computing">
+          <div class="entry-main"><p class="overline">Spring 2024 · Team of three</p><h3>8-bit processor design in Verilog</h3></div>
+          <div class="entry-copy">
+              <p>I developed an 8-bit FPGA processor by integrating the arithmetic logic unit, register file, memory, and control logic. Its four instructions were add, load, store, and jump.</p>
+              <p>The hardware was tested by running sequences of arithmetic and memory instructions and confirming that the outputs matched the expected values.</p>
+          </div>
+        </article>
+      </div>
+      <details class="research-note" id="turbine">
+        <summary><span class="sr-only">Research note. </span>Can measurements of wheel-space swirl improve rim-sealing predictions at operating conditions held out of calibration?</summary>
+        <div class="proposal-body">
+          <p class="eyebrow">Research note</p>
+          <h3 id="turbine-title">Wheel-space swirl and turbine rim sealing</h3>
+          <p>In Choi et al.’s <cite><a href="https://doi.org/10.1115/1.4064230">Swirl Enhancement Effect on Turbine Rim Seal Performance</a></cite>, I was struck by the finding that a rotor-side swirler increased wheel-space swirl and reduced the minimum sealing flow, while the mainstream pressure distribution showed no clear change. I then read Tang et al.’s <cite><a href="https://doi.org/10.1016/j.ijheatfluidflow.2024.109300">A theoretical model for ingress through turbine rim seals based on physically-observed unsteadiness</a></cite> alongside Vella et al.’s 2026 paper <cite><a href="https://doi.org/10.1115/1.4070053">Scaling Sealing Performance Across Engine Operating Conditions</a></cite>. Tang et al. introduced the Ingress Wave Model (IWM). Vella et al. showed how to estimate Φ<sub>A</sub>, the model’s empirical parameter for the amplitude of flow fluctuations, from its relationship with annulus swirl. How should Φ<sub>A</sub> be calibrated when a swirler changes the flow inside the wheel space?</p>
+          <p>I would explore whether measurements of wheel-space swirl could complement annulus swirl in calibrating  Φ<sub>A</sub>. I would then test whether this improves predictions of sealing effectiveness and required sealing flow at operating conditions beyond those used for calibration.</p>
+        </div>
+      </details>
+    </section>
+    <section class="background" id="background" aria-labelledby="background-title">
+      <div class="wrap">
+        <h2 id="background-title">Academic background</h2>
+        <div class="background-grid">
+          <section aria-labelledby="education-title">
+            <h3 id="education-title">Education</h3>
+            <p><strong>Seoul National University</strong><br>March 2020 – February 2027 (expected)</p>
+            <p class="degrees"><strong>B.S. in Computer Science and Engineering</strong>
+              <strong>B.S. in Aerospace Engineering</strong></p>
+            <p>My time at SNU includes 21 months of military service. Relevant coursework includes Aerospace Thermodynamics (A), High Energy Thermofluid Dynamics (A), and Algorithms (A).</p>
+          </section>
+          <section aria-labelledby="activities-title">
+            <h3 id="activities-title">Activities</h3>
+            <p><strong>5th HUBS Young Lion Competition</strong><br>Hanyang University · May 2024</p>
+            <p>We were one of 35 teams selected for the finals. I developed the team’s app and helped shape the initial product concept.</p>
+            <p><strong>Republic of Korea Air Force Startup Competition</strong><br>April 2023</p>
+            <p>Our team advanced past the preliminary round. I led the development team for a fitness app and designed an AI pose-estimation feature to track users’ movements and give feedback on exercise form.</p>
+          </section>
+          <section aria-labelledby="skills-title">
+            <h3 id="skills-title">Skills &amp; languages</h3>
+            <dl><dt>Programming</dt><dd>Python, C, C++, MATLAB, C#, Java, Verilog</dd>
+              <dt>Software &amp; tools</dt><dd>EDISON CFD, SolidWorks, PyTorch, Git, Unity, Blender</dd>
+              <dt>Languages</dt><dd>Korean (native) and English</dd>
+              <dt>TOEFL iBT</dt><dd>Overall <strong>100</strong></dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="lab band" id="lab-life" aria-labelledby="lab-title"><div class="wrap">
+      <div class="section-heading"><h2 id="lab-title">Lab life</h2></div>
+      <p class="lead">Away from the lab bench, you can find me on the futsal court with my labmates.</p>
+      <div class="gallery">
+        <figure><div class="group-photo">
+          <img src="assets/futsal-dusk.webp" width="1460" height="796" loading="lazy" alt="Labmates gathered across the futsal pitch at dusk. Ji In is second from the left in the back row.">
+          <span class="me me-dusk" aria-hidden="true">me<svg viewBox="0 0 48 40"><path d="M6 3C1 16 10 28 35 30m-9-6 10 6-11 4"/></svg></span></div></figure>
+        <figure><div class="group-photo">
+          <img src="assets/futsal-court.webp" width="769" height="745" loading="lazy" alt="Labmates on a green futsal court. Ji In is on the far right in the front row.">
+          <span class="me me-court" aria-hidden="true"><svg viewBox="0 0 50 38"><path d="M42 34C26 37 10 24 10 8m-4 9 4-10 7 8"/></svg>me</span></div></figure>
+      </div>
+      <div class="gallery lab-events">
+        <figure>
+          <img src="assets/lab-birthday.webp" width="1175" height="440" loading="lazy" alt="Labmates clapping around a birthday cake with lit candles.">
+          <figcaption>A birthday celebration in the lab.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lab-graduation.webp" width="977" height="594" loading="lazy" alt="A group portrait with graduates in gowns in front of the aerospace engineering department banner.">
+          <figcaption>Graduation day with labmates.</figcaption>
+        </figure>
+      </div>
+    </div></section>
+  </main>
+  <footer id="contact"><div class="wrap footer-inner"><div><div class="footer-name">Ji In Kim</div><p>Seoul National University</p></div>
+    <div class="footer-links"><a href="mailto:slwjackie@snu.ac.kr">slwjackie@snu.ac.kr</a><a href="https://github.com/slwjackie">GitHub</a></div>
+  </div></footer>
+  <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="code-icon" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></g></symbol>
+    <symbol id="github-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.06c-3.09.68-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.24.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.06 1.14a10.7 10.7 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></symbol>
+  </svg>
+</body>
+</html>
